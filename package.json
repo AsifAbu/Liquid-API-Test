@@ -1,0 +1,19 @@
+{
+  "name": "liquid-api-assessment",
+  "version": "1.0.0",
+  "description": "API test framework for Blockstream Liquid mainnet API",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:report": "vitest run --reporter=verbose --reporter=html --outputFile.html=html/index.html",
+    "test:report:open": "npx serve html",
+    "test:single": "vitest run -t"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/ui": "^3.0.0",
+    "axios": "^1.7.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "info": {
+    "name": "Liquid API Assessment",
+    "description": "Blockstream Liquid mainnet API — manual exploration for Trovio assessment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://blockstream.info/liquid/api"
+    },
+    {
+      "key": "blockHeight",
+      "value": "3000009"
+    },
+    {
+      "key": "blockHash",
+      "value": "641d48c6cb93500d1773a8ceb9bdf6766aa921a43b30e77cacd01bf3cde97e78"
+    },
+    {
+      "key": "confidentialTxid",
+      "value": "5ce71ca4d9d674cd27e33fda434914fc84f8390ae79c578989b3e6b95f7c94b7"
+    },
+    {
+      "key": "malformedHash",
+      "value": "not-a-valid-hash"
+    },
+    {
+      "key": "nonexistentHash",
+      "value": "0000000000000000000000000000000000000000000000000000000000000001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Block Lookup",
+      "item": [
+        {
+          "name": "Resolve block height to hash",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/block-height/{{blockHeight}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["block-height", "{{blockHeight}}"]
+            }
+          }
+        },
+        {
+          "name": "Get block details by hash",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/block/{{blockHash}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["block", "{{blockHash}}"]
+            }
+          }
+        },
+        {
+          "name": "Get block transaction IDs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/block/{{blockHash}}/txids",
+              "host": ["{{baseUrl}}"],
+              "path": ["block", "{{blockHash}}", "txids"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transaction Lookup",
+      "item": [
+        {
+          "name": "Get confidential transaction details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tx/{{confidentialTxid}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["tx", "{{confidentialTxid}}"]
+            }
+          }
+        },
+        {
+          "name": "Get transaction status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tx/{{confidentialTxid}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["tx", "{{confidentialTxid}}", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Changing Data",
+      "item": [
+        {
+          "name": "Get current tip height",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/blocks/tip/height",
+              "host": ["{{baseUrl}}"],
+              "path": ["blocks", "tip", "height"]
+            }
+          }
+        },
+        {
+          "name": "Get latest tip block hash",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/blocks/tip/hash",
+              "host": ["{{baseUrl}}"],
+              "path": ["blocks", "tip", "hash"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Malformed Inputs",
+      "item": [
+        {
+          "name": "Malformed block hash",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/block/{{malformedHash}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["block", "{{malformedHash}}"]
+            }
+          }
+        },
+        {
+          "name": "Malformed transaction ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tx/xyz123",
+              "host": ["{{baseUrl}}"],
+              "path": ["tx", "xyz123"]
+            }
+          }
+        },
+        {
+          "name": "Negative block height",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/block-height/-1",
+              "host": ["{{baseUrl}}"],
+              "path": ["block-height", "-1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing Resource",
+      "item": [
+        {
+          "name": "Valid-format hash that does not exist",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/block/{{nonexistentHash}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["block", "{{nonexistentHash}}"]
+            }
+          }
+        },
+        {
+          "name": "Valid-format txid that does not exist",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tx/0000000000000000000000000000000000000000000000000000000000000002",
+              "host": ["{{baseUrl}}"],
+              "path": ["tx", "0000000000000000000000000000000000000000000000000000000000000002"]
+            }
+          }
+        },
+        {
+          "name": "Block height far in the future",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/block-height/999999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["block-height", "999999999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
