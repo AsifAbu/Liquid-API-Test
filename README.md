@@ -22,10 +22,15 @@ Automated test suite validating block lookup, transaction details, confidential 
 ## Setup
 
 ```bash
-git clone <repository-url>
-cd liquid-api-assessment
+git clone https://github.com/AsifAbu/Liquid-API-Test.git
+cd Liquid-API-Test
 npm ci
+npm run typecheck
+npm test
+npm run test:report
+npm run test:report:open
 ```
+Then open `http://localhost:3000` in your browser to view the HTML report.
 
 ## Configuration
 
@@ -112,6 +117,10 @@ All tests use a **historical Liquid block at height 3000009** as the fixed fixtu
 - **Retries**: No retry logic is implemented. For a test framework, retries can mask genuine issues. A flaky response from the API is a real finding, not something to silently retry past. If the service returns a rate-limit or 5xx response, the test fails and the status code is visible in the output, allowing the tester to distinguish a service outage from a data validation failure.
 - If the API is unreachable, tests fail with a clear timeout error rather than silently skipping.
 - Tests run sequentially (`maxConcurrency: 1` in `vitest.config.ts`) to avoid overwhelming the public service.
+
+## Public Service Behaviour
+
+During testing, the Liquid API was stable and responsive throughout. No rate-limit responses or service outages were encountered. All 13 tests ran against the live API and returned expected results. If a rate-limit or 5xx response had occurred, the test would have failed with the status code visible in the output, and the remaining offline-verifiable checks would have been documented separately.
 
 ## Latest Execution Summary
 
