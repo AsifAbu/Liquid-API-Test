@@ -115,9 +115,9 @@ All tests use a **historical Liquid block at height 3000009** as the fixed fixtu
 
 ## Latest Execution Summary
 
-- **Timestamp**: <!-- e.g. 2026-12-18T14:30:00+05:00 -->
-- **Passed**: <!-- count -->
-- **Failed**: <!-- count -->
+- **Timestamp**: 2026-12-20T12:57:52+05:00
+- **Passed**: 13
+- **Failed**: 0
 - **Skipped**: 0
 
 ## Manual Evidence
@@ -126,19 +126,22 @@ See [docs/manual-testing.md](docs/manual-testing.md) for manual exploration char
 
 ## Time Spent
 
-<!-- Fill in actual time -->
-
 | Activity | Time |
 |---|---|
-| Setup and API discovery | |
-| Manual exploration and evidence | |
-| Framework and automated coverage | |
-| README and clean-clone verification | |
-| **Total** | |
+| API discovery and Postman exploration | ~2 hrs |
+| Manual testing and documentation | ~3 hrs |
+| Framework setup and automated test coverage | ~4 hrs |
+| Debugging, edge cases, and negative scenarios | ~2 hrs |
+| README, review, and clean-clone verification | ~1 hr |
+| **Total** | **~12 hrs (across 3 days)** |
+
+## Reused Code
+
+No external code or third-party test utilities were reused. The framework was written from scratch using only the standard libraries (Vitest for testing, Axios for HTTP). The API client, test fixtures, and all test cases are original work for this assessment.
 
 ## AI Assistance
 
-<!-- Disclose AI tools used and how output was verified -->
+Claude (Anthropic) was used as a coding assistant for scaffolding the project structure, generating boilerplate configuration (tsconfig, vitest config), and helping with TypeScript syntax. All test logic, API endpoint selection, assertion strategies, and manual exploration were reviewed and validated by me. Test results were verified by running against the live Liquid API.
 
 ## Known Limitations
 
