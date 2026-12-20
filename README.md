@@ -63,7 +63,7 @@ npm run test:single -- "block height"
 ```
 liquid-api-assessment/
 ├── src/
-│   ├── client.ts          # API client — HTTP transport layer
+│   ├── client.ts          # API client, HTTP transport layer
 │   ├── config.ts          # Configuration (base URL, timeouts)
 │   └── fixtures.ts        # Fixed test data (block height, hash, txid)
 ├── tests/
@@ -109,7 +109,7 @@ All tests use a **historical Liquid block at height 3000009** as the fixed fixtu
 ## Timeouts and Retries
 
 - **Timeout**: Each request has a 15-second timeout (`config.ts → requestTimeoutMs`). This is generous enough for a public API under normal load, while still failing fast if the service is down. Axios throws an `ECONNABORTED` error on timeout, which Vitest surfaces with the endpoint and duration.
-- **Retries**: No retry logic is implemented. For a test framework, retries can mask genuine issues — a flaky response from the API is a real finding, not something to silently retry past. If the service returns a rate-limit or 5xx response, the test fails and the status code is visible in the output, allowing the tester to distinguish a service outage from a data validation failure.
+- **Retries**: No retry logic is implemented. For a test framework, retries can mask genuine issues. A flaky response from the API is a real finding, not something to silently retry past. If the service returns a rate-limit or 5xx response, the test fails and the status code is visible in the output, allowing the tester to distinguish a service outage from a data validation failure.
 - If the API is unreachable, tests fail with a clear timeout error rather than silently skipping.
 - Tests run sequentially (`maxConcurrency: 1` in `vitest.config.ts`) to avoid overwhelming the public service.
 
@@ -143,7 +143,7 @@ See [docs/manual-testing.md](docs/manual-testing.md) for manual exploration char
 ## Known Limitations
 
 - No CI pipeline configured (optional per requirements).
-- No retry logic — a single transient failure will fail the test.
+- No retry logic. A single transient failure will fail the test.
 - Confidential output validation is structural only (no unblinding).
 
 ## Next Steps

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { LiquidApiClient } from '../src/client.js';
 import { fixtures } from '../src/fixtures.js';
 
-describe('Transaction lookup — confidential fixture', () => {
+describe('Transaction lookup - confidential fixture', () => {
   const api = new LiquidApiClient();
 
   it('should return valid transaction details for the confidential tx', async () => {

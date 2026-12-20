@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Liquid API Assessment",
-    "description": "Blockstream Liquid mainnet API — manual exploration for Trovio assessment",
+    "description": "Blockstream Liquid mainnet API - manual exploration for Trovio assessment",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -93,6 +93,28 @@
               "path": ["tx", "{{confidentialTxid}}", "status"]
             }
           }
+        },
+        {
+          "name": "Get outspend for confidential output (vout 0)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tx/{{confidentialTxid}}/outspend/0",
+              "host": ["{{baseUrl}}"],
+              "path": ["tx", "{{confidentialTxid}}", "outspend", "0"]
+            }
+          }
+        },
+        {
+          "name": "Get outspend for fee output (vout 2)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tx/{{confidentialTxid}}/outspend/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["tx", "{{confidentialTxid}}", "outspend", "2"]
+            }
+          }
         }
       ]
     },
@@ -107,17 +129,6 @@
               "raw": "{{baseUrl}}/blocks/tip/height",
               "host": ["{{baseUrl}}"],
               "path": ["blocks", "tip", "height"]
-            }
-          }
-        },
-        {
-          "name": "Get latest tip block hash",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/blocks/tip/hash",
-              "host": ["{{baseUrl}}"],
-              "path": ["blocks", "tip", "hash"]
             }
           }
         }
@@ -172,17 +183,6 @@
               "raw": "{{baseUrl}}/block/{{nonexistentHash}}",
               "host": ["{{baseUrl}}"],
               "path": ["block", "{{nonexistentHash}}"]
-            }
-          }
-        },
-        {
-          "name": "Valid-format txid that does not exist",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{baseUrl}}/tx/0000000000000000000000000000000000000000000000000000000000000002",
-              "host": ["{{baseUrl}}"],
-              "path": ["tx", "0000000000000000000000000000000000000000000000000000000000000002"]
             }
           }
         },
